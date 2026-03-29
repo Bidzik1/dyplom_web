@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Habitability Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    <form method="post" action="{{ url_for('predict') }}">
+        <select name="model_choice" class="model-select">
+            <option value="logistic">Logistic Regression</option>
+            <option value="decision_tree">Decision Tree</option>
+            <option value="random_forest">Random Forest</option>
+            <option value="gradient_boosting" selected>Gradient Boosting</option>
+            <option value="xgboost">XGBoost</option>
+            <option value="svm">SVM</option>
+            <option value="mlp">MLP</option>
+        </select>
+    </form>
+</div>
+
+<div class="container">
+    <input type="hidden" name="model_choice" id="model_choice">
+    <h1>Exoplanet Habitability</h1>
+    <form action="{{ url_for('predict') }}" method="post">
+        <div class="form-grid">
+            <div class="input-box">
+                <label>P_MASS</label>
+                <input type="number" step="any" name="P_MASS" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_RADIUS</label>
+                <input type="number" step="any" name="P_RADIUS" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_SEMI_MAJOR_AXIS</label>
+                <input type="number" step="any" name="P_SEMI_MAJOR_AXIS" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_PERIOD</label>
+                <input type="number" step="any" name="P_PERIOD" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_ECCENTRICITY</label>
+                <input type="number" step="any" name="P_ECCENTRICITY" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_ESCAPE</label>
+                <input type="number" step="any" name="P_ESCAPE" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_DENSITY</label>
+                <input type="number" step="any" name="P_DENSITY" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_GRAVITY</label>
+                <input type="number" step="any" name="P_GRAVITY" required>
+            </div>
+
+            <div class="input-box">
+                <label>S_TEMPERATURE</label>
+                <input type="number" step="any" name="S_TEMPERATURE" required>
+            </div>
+
+            <div class="input-box">
+                <label>S_LUMINOSITY</label>
+                <input type="number" step="any" name="S_LUMINOSITY" required>
+            </div>
+
+            <div class="input-box">
+                <label>S_MASS</label>
+                <input type="number" step="any" name="S_MASS" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_FLUX</label>
+                <input type="number" step="any" name="P_FLUX" required>
+            </div>
+
+            <div class="input-box">
+                <label>P_DISTANCE</label>
+                <input type="number" step="any" name="P_DISTANCE" required>
+            </div>
+
+            <div class="input-box">
+                <label>S_HZ_OPT_MIN</label>
+                <input type="number" step="any" name="S_HZ_OPT_MIN" required>
+            </div>
+
+            <div class="input-box">
+                <label>S_HZ_OPT_MAX</label>
+                <input type="number" step="any" name="S_HZ_OPT_MAX" required>
+            </div>
+        </div>
+        <button type="submit">Predict Habitability</button>
+    </form>
+</div>
+
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Результат прогнозу</h2>
+        <p id="resultText">{{ prediction_text }}</p>
+    </div>
+</div>
+
+<script>
+    const predictionText = "{{ prediction_text }}";
+
+    if (predictionText && predictionText.trim() !== "") {
+        document.getElementById("resultModal").style.display = "flex";
+    }
+
+    const modal = document.getElementById("resultModal");
+    const closeBtn = document.querySelector(".close");
+
+    closeBtn.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    const select = document.querySelector(".model-select");
+    const hiddenInput = document.getElementById("model_choice");
+
+    hiddenInput.value = select.value;
+
+    select.addEventListener("change", function() {
+        hiddenInput.value = this.value;
+    });
+</script>
+
+</body>
+</html>
